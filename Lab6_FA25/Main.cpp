@@ -4,7 +4,7 @@
 - 12-2-2025
 - Write a program that reads characters representing
 binary base 2 number frome a file and translates 
-them into decimal base 10 numbers
+them into decimal base 10 numbers.
 */
 
 #include <iostream>
