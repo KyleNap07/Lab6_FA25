@@ -39,9 +39,34 @@ int main()
 	std::cout << centerNums("Binary", column) << centerNums("Decimal", column2) << std::endl;
 	std::cout << centerNums("", column) << centerNums("", column2) << std::endl;
 	//std::cout << std::string(column + column2, '-') << std::endl;
-	do
+
+	char ch;
+	while (true)
 	{
-		infile >> binary;
+
+		binary.clear();
+
+		while (infile.get(ch))
+		{
+			if (!std::isspace(static_cast<unsigned char>(ch)))
+				break;
+		}
+
+		if (infile.eof())
+			break;
+
+		binary += ch;
+
+		while (infile.get(ch))
+		{
+			if (std::isspace(static_cast<unsigned char>(ch)))
+				break;
+			binary += ch;
+		}
+
+		if (binary.empty())
+			break;
+
 			int decimal = 0;
 			bool bad = false;
 			bool letorspc = false;
@@ -84,7 +109,7 @@ int main()
 				std::cout << centerNums(binary, column) << std::endl;
 			else
 				std::cout << centerNums(binary, column) << centerNums(std::to_string(decimal), column2) << std::endl;
-	} while (!infile.eof());
+	}
 
 	infile.close();
 	return 0;
